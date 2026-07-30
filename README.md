@@ -16,7 +16,7 @@ table edges, interfere and slowly fade.
 
 ## Screenshot
 
-![Screenshot](screenshot.png)
+![Screenshot](screenshot1.png)
 
 Everything runs in compute and fragment shaders. There is no CPU side physics
 and no external asset. The table, the water shading and the waves are all
