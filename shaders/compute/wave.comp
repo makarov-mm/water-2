@@ -1,0 +1,58 @@
+// One step of the classic wave equation on a grid. The field texture packs
+// the current height in x and the previous height in y, so a single ping pong
+// pair carries the full state. Clamped fetches at the borders act as a
+// reflective wall, which is why waves bounce off the table edges.
+//
+// The obstacle mask marks solid cells. Solid cells never update, and a fluid
+// cell whose neighbor is solid substitutes its own height for that neighbor.
+// This is a Neumann boundary, zero flow through the wall, so waves reflect
+// off obstacles and diffract around them instead of being absorbed.
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(rg32f, binding = 0) writeonly uniform image2D uOut;
+
+uniform sampler2D uField;      // x = current height, y = previous height
+uniform sampler2D uObstacle;   // r > 0.5 marks a solid cell
+uniform vec2  uGrid;
+uniform float uWaveCoeff;      // c^2 * dt^2 / dx^2, keep below 0.5 for stability
+uniform float uDamping;
+
+float fieldAt(ivec2 p, ivec2 maxCell, float center)
+{
+    ivec2 q = clamp(p, ivec2(0), maxCell);
+    float solid = texelFetch(uObstacle, q, 0).r;
+    // A solid neighbor mirrors the center height, which zeroes the gradient
+    // across the face. If it were replaced by 0 instead, the wall would pin
+    // the surface (a Dirichlet boundary) and swallow waves rather than
+    // reflect them.
+    return mix(texelFetch(uField, q, 0).x, center, step(0.5, solid));
+}
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (p.x >= int(uGrid.x) || p.y >= int(uGrid.y))
+    {
+        return;
+    }
+
+    if (texelFetch(uObstacle, p, 0).r > 0.5)
+    {
+        imageStore(uOut, p, vec4(0.0));
+        return;
+    }
+
+    ivec2 maxCell = ivec2(uGrid) - 1;
+    vec2 f = texelFetch(uField, p, 0).xy;
+
+    float hL = fieldAt(p + ivec2(-1, 0), maxCell, f.x);
+    float hR = fieldAt(p + ivec2( 1, 0), maxCell, f.x);
+    float hB = fieldAt(p + ivec2( 0,-1), maxCell, f.x);
+    float hT = fieldAt(p + ivec2( 0, 1), maxCell, f.x);
+
+    float laplacian = hL + hR + hB + hT - 4.0 * f.x;
+    float next = 2.0 * f.x - f.y + uWaveCoeff * laplacian;
+    next *= uDamping;
+
+    imageStore(uOut, p, vec4(next, f.x, 0.0, 0.0));
+}

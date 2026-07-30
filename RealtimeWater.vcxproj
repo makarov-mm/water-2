@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B1D3C0DE-1A2B-4C3D-9E8F-0A1B2C3D4E5F}</ProjectGuid>
+    <RootNamespace>RealtimeWater</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>opengl32.lib;gdi32.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)shaders" "$(OutDir)shaders"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)external\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>opengl32.lib;gdi32.lib;user32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)shaders" "$(OutDir)shaders"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Application.cpp" />
+    <ClCompile Include="src\platform\Win32Window.cpp" />
+    <ClCompile Include="src\gl\Shader.cpp" />
+    <ClCompile Include="src\gl\ComputeShader.cpp" />
+    <ClCompile Include="src\gl\GlslUtil.cpp" />
+    <ClCompile Include="src\gl\Texture2D.cpp" />
+    <ClCompile Include="src\gl\Framebuffer.cpp" />
+    <ClCompile Include="src\gl\ScreenQuad.cpp" />
+    <ClCompile Include="src\sim\WaveSimulation.cpp" />
+    <ClCompile Include="src\render\TableRenderer.cpp" />
+    <ClCompile Include="src\render\WaterMesh.cpp" />
+    <ClCompile Include="src\render\BloomPass.cpp" />
+    <ClCompile Include="src\render\BoxRenderer.cpp" />
+    <ClCompile Include="external\src\gl_loader.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Application.hpp" />
+    <ClInclude Include="src\platform\Win32Window.hpp" />
+    <ClInclude Include="src\gl\Shader.hpp" />
+    <ClInclude Include="src\gl\ComputeShader.hpp" />
+    <ClInclude Include="src\gl\GlslUtil.hpp" />
+    <ClInclude Include="src\gl\Texture2D.hpp" />
+    <ClInclude Include="src\gl\Framebuffer.hpp" />
+    <ClInclude Include="src\gl\ScreenQuad.hpp" />
+    <ClInclude Include="src\sim\WaveSimulation.hpp" />
+    <ClInclude Include="src\render\TableRenderer.hpp" />
+    <ClInclude Include="src\render\WaterMesh.hpp" />
+    <ClInclude Include="src\math\Vec3.hpp" />
+    <ClInclude Include="src\math\Mat4.hpp" />
+    <ClInclude Include="src\render\BloomPass.hpp" />
+    <ClInclude Include="src\render\BoxRenderer.hpp" />
+    <ClInclude Include="external\include\glad\gl.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\compute\splat.comp" />
+    <None Include="shaders\compute\wave.comp" />
+    <None Include="shaders\compute\stamp_box.comp" />
+    <None Include="shaders\render\fullscreen.vert" />
+    <None Include="shaders\render\table.vert" />
+    <None Include="shaders\render\table.frag" />
+    <None Include="shaders\render\water_mesh.vert" />
+    <None Include="shaders\render\water_mesh.frag" />
+    <None Include="shaders\render\bright.frag" />
+    <None Include="shaders\render\blur.frag" />
+    <None Include="shaders\render\composite.frag" />
+    <None Include="shaders\render\box.vert" />
+    <None Include="shaders\render\box.frag" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

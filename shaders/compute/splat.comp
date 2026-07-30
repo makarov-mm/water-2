@@ -1,0 +1,33 @@
+// Adds a Gaussian blob of a value into the wave field in place. Used to
+// inject mouse drops into the current height channel. Solid cells are
+// skipped so a drop landing on an obstacle does not seed energy inside it.
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(rg32f, binding = 0) uniform image2D uTarget;
+
+uniform sampler2D uObstacle;
+uniform vec2  uPoint;   // normalized center (0..1)
+uniform vec2  uGrid;    // grid size in cells
+uniform float uRadius;  // radius in cells
+uniform vec4  uValue;   // amount to add at the center
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (p.x >= int(uGrid.x) || p.y >= int(uGrid.y))
+    {
+        return;
+    }
+
+    if (texelFetch(uObstacle, p, 0).r > 0.5)
+    {
+        return;
+    }
+
+    vec2 center = uPoint * uGrid;
+    vec2 d = vec2(p) + 0.5 - center;
+    float falloff = exp(-dot(d, d) / (uRadius * uRadius));
+
+    vec4 current = imageLoad(uTarget, p);
+    imageStore(uTarget, p, current + uValue * falloff);
+}

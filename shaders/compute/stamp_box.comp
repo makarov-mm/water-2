@@ -1,0 +1,25 @@
+// Stamps an axis aligned rectangle of solid cells into the obstacle mask.
+// Called once per obstacle at startup, not per frame.
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(r32f, binding = 0) uniform image2D uMask;
+
+uniform vec2 uGrid;      // grid size in cells
+uniform vec2 uMinCell;   // inclusive rectangle bounds in cells
+uniform vec2 uMaxCell;
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (p.x >= int(uGrid.x) || p.y >= int(uGrid.y))
+    {
+        return;
+    }
+
+    vec2 c = vec2(p);
+    if (c.x >= uMinCell.x && c.x <= uMaxCell.x &&
+        c.y >= uMinCell.y && c.y <= uMaxCell.y)
+    {
+        imageStore(uMask, p, vec4(1.0));
+    }
+}

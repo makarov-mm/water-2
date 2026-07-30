@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src"><UniqueIdentifier>{10000000-0000-0000-0000-000000000001}</UniqueIdentifier></Filter>
+    <Filter Include="src\gl"><UniqueIdentifier>{10000000-0000-0000-0000-000000000002}</UniqueIdentifier></Filter>
+    <Filter Include="src\sim"><UniqueIdentifier>{10000000-0000-0000-0000-000000000003}</UniqueIdentifier></Filter>
+    <Filter Include="src\render"><UniqueIdentifier>{10000000-0000-0000-0000-000000000004}</UniqueIdentifier></Filter>
+    <Filter Include="src\platform"><UniqueIdentifier>{10000000-0000-0000-0000-000000000005}</UniqueIdentifier></Filter>
+    <Filter Include="src\math"><UniqueIdentifier>{10000000-0000-0000-0000-00000000000A}</UniqueIdentifier></Filter>
+    <Filter Include="external"><UniqueIdentifier>{10000000-0000-0000-0000-000000000006}</UniqueIdentifier></Filter>
+    <Filter Include="shaders"><UniqueIdentifier>{10000000-0000-0000-0000-000000000007}</UniqueIdentifier></Filter>
+    <Filter Include="shaders\compute"><UniqueIdentifier>{10000000-0000-0000-0000-000000000008}</UniqueIdentifier></Filter>
+    <Filter Include="shaders\render"><UniqueIdentifier>{10000000-0000-0000-0000-000000000009}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\Application.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\platform\Win32Window.cpp"><Filter>src\platform</Filter></ClCompile>
+    <ClCompile Include="src\gl\Shader.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\gl\ComputeShader.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\gl\GlslUtil.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\gl\Texture2D.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\gl\Framebuffer.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\gl\ScreenQuad.cpp"><Filter>src\gl</Filter></ClCompile>
+    <ClCompile Include="src\sim\WaveSimulation.cpp"><Filter>src\sim</Filter></ClCompile>
+    <ClCompile Include="src\render\TableRenderer.cpp"><Filter>src\render</Filter></ClCompile>
+    <ClCompile Include="src\render\WaterMesh.cpp"><Filter>src\render</Filter></ClCompile>
+    <ClCompile Include="src\render\BloomPass.cpp"><Filter>src\render</Filter></ClCompile>
+    <ClCompile Include="src\render\BoxRenderer.cpp"><Filter>src\render</Filter></ClCompile>
+    <ClCompile Include="external\src\gl_loader.cpp"><Filter>external</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\Application.hpp"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\platform\Win32Window.hpp"><Filter>src\platform</Filter></ClInclude>
+    <ClInclude Include="src\gl\Shader.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\gl\ComputeShader.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\gl\GlslUtil.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\gl\Texture2D.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\gl\Framebuffer.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\gl\ScreenQuad.hpp"><Filter>src\gl</Filter></ClInclude>
+    <ClInclude Include="src\sim\WaveSimulation.hpp"><Filter>src\sim</Filter></ClInclude>
+    <ClInclude Include="src\render\TableRenderer.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\render\WaterMesh.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\math\Vec3.hpp"><Filter>src\math</Filter></ClInclude>
+    <ClInclude Include="src\math\Mat4.hpp"><Filter>src\math</Filter></ClInclude>
+    <ClInclude Include="src\render\BloomPass.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="src\render\BoxRenderer.hpp"><Filter>src\render</Filter></ClInclude>
+    <ClInclude Include="external\include\glad\gl.h"><Filter>external</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\compute\splat.comp"><Filter>shaders\compute</Filter></None>
+    <None Include="shaders\compute\wave.comp"><Filter>shaders\compute</Filter></None>
+    <None Include="shaders\compute\stamp_box.comp"><Filter>shaders\compute</Filter></None>
+    <None Include="shaders\render\fullscreen.vert"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\table.vert"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\table.frag"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\water_mesh.vert"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\water_mesh.frag"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\bright.frag"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\blur.frag"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\composite.frag"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\box.vert"><Filter>shaders\render</Filter></None>
+    <None Include="shaders\render\box.frag"><Filter>shaders\render</Filter></None>
+  </ItemGroup>
+</Project>
