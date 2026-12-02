@@ -100,11 +100,11 @@ void Win32Window::createContext()
     HGLRC legacy = wglCreateContext(m_hdc);
     wglMakeCurrent(m_hdc, legacy);
 
-    auto createAttribs = reinterpret_cast<PfnWglCreateContextAttribsArb>(
-        wglGetProcAddress("wglCreateContextAttribsARB"));
-
-    if (createAttribs != nullptr)
+    const PROC proc = wglGetProcAddress("wglCreateContextAttribsARB");
+    const auto address = reinterpret_cast<INT_PTR>(proc);
+    if (address < -1 || address > 3)
     {
+        auto createAttribs = reinterpret_cast<PfnWglCreateContextAttribsArb>(proc);
         const int attribs[] = {
             kContextMajorVersionArb, 4,
             kContextMinorVersionArb, 5,
